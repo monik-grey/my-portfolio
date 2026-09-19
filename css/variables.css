@@ -1,0 +1,100 @@
+:root {
+  /* Colors */
+  --color-bg:          #0D0D12;    /* Midnight - Page background */
+  --color-surface:     #1A1025;    /* Deep Plum - Cards, sections */
+  --color-accent:      #C084A8;    /* Mauve Glow - CTA buttons, active links, highlights */
+  --color-accent-soft: #E8A5C0;    /* Dusty Rose - Hover states, secondary accents */
+  --color-border:      rgba(192, 132, 168, 0.15);   /* Blush Mist border - Subtle borders */
+  --color-text:        #F7F3F5;    /* Soft White - Headings, primary text */
+  --color-text-muted:  #9B8BAA;    /* Muted Lavender - Body copy, captions, labels */
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* Spacing Scale (rem: 0.25, 0.5, 1, 1.5, 2, 3, 4, 6, 8, 12) */
+  --space-xs:   0.25rem;
+  --space-sm:   0.5rem;
+  --space-md:   1rem;
+  --space-ml:   1.5rem;
+  --space-lg:   2rem;
+  --space-xl:   3rem;
+  --space-2xl:  4rem;
+  --space-3xl:  6rem;
+  --space-4xl:  8rem;
+  --space-5xl:  12rem;
+
+  /* Border Radius */
+  --radius-sm:   8px;       /* Buttons */
+  --radius-md:   16px;      /* Cards */
+  --radius-pill: 100px;     /* Pill / Badges */
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.4s ease;
+
+  /* Semantic component tokens (theme-aware) */
+  --color-header-scrolled-bg:  rgba(13, 13, 18, 0.88);
+  --color-input-bg:            rgba(13, 13, 18, 0.5);
+  --color-footer-bg:           #08080c;
+  --color-tag-bg:              rgba(192, 132, 168, 0.12);
+  --color-tag-border:          rgba(192, 132, 168, 0.25);
+  --color-tag-hover-bg:        rgba(192, 132, 168, 0.22);
+  --color-tag-hover-border:    rgba(192, 132, 168, 0.45);
+  --color-card-hover-border:   rgba(192, 132, 168, 0.4);
+  --color-project-img-bg-start: rgba(26, 16, 37, 0.8);
+  --color-project-img-bg-end:   rgba(13, 13, 18, 0.9);
+  --color-avatar-frame-bg-start: rgba(192, 132, 168, 0.12);
+  --color-avatar-frame-bg-end:   rgba(26, 16, 37, 0.6);
+  --color-timeline-line:       rgba(192, 132, 168, 0.3);
+  --color-btn-ghost-hover-bg:  rgba(192, 132, 168, 0.12);
+  --color-hero-dot:            rgba(192, 132, 168, 0.18);
+
+  /* Avatar Position Selector
+     Allows selecting one of the 8 headshots in the 4x2 grid of assets/images/avatar.png:
+     Top row:
+     - Navy Shirt:    0% 0%
+     - White Shirt:   33.33% 0%
+     - Black Shirt:   66.66% 0%
+     - Light Blue:    100% 0%
+     Bottom row:
+     - Olive Green:   0% 100%
+     - Maroon Shirt:  33.33% 100%
+     - Beige Shirt:   66.66% 100%
+     - Pink Shirt:    100% 100% (Recommended matching the color scheme)
+  */
+  --avatar-position: 100% 100%;
+}
+
+/* =============================================
+   LIGHT MODE THEME
+   Applied when <html data-theme="light">
+   ============================================= */
+[data-theme="light"] {
+  /* Core palette — warm ivory/cream */
+  --color-bg:          #F8F4F6;    /* Warm ivory page background */
+  --color-surface:     #FFFFFF;    /* Pure white card surfaces */
+  --color-accent:      #9B4D78;    /* Deep mauve — passes WCAG AA on white */
+  --color-accent-soft: #B5607F;    /* Medium mauve hover */
+  --color-border:      rgba(155, 77, 120, 0.2);   /* Muted mauve border */
+  --color-text:        #1C1020;    /* Near-black plum for primary text */
+  --color-text-muted:  #5C4A68;    /* Soft plum-grey for secondary text */
+
+  /* Semantic component overrides */
+  --color-header-scrolled-bg:  rgba(248, 244, 246, 0.92);
+  --color-input-bg:            rgba(248, 244, 246, 0.8);
+  --color-footer-bg:           #EDE6F0;
+  --color-tag-bg:              rgba(155, 77, 120, 0.09);
+  --color-tag-border:          rgba(155, 77, 120, 0.22);
+  --color-tag-hover-bg:        rgba(155, 77, 120, 0.18);
+  --color-tag-hover-border:    rgba(155, 77, 120, 0.38);
+  --color-card-hover-border:   rgba(155, 77, 120, 0.4);
+  --color-project-img-bg-start: rgba(237, 230, 240, 0.9);
+  --color-project-img-bg-end:   rgba(248, 244, 246, 0.95);
+  --color-avatar-frame-bg-start: rgba(155, 77, 120, 0.1);
+  --color-avatar-frame-bg-end:   rgba(237, 230, 240, 0.7);
+  --color-timeline-line:       rgba(155, 77, 120, 0.3);
+  --color-btn-ghost-hover-bg:  rgba(155, 77, 120, 0.1);
+  --color-hero-dot:            rgba(155, 77, 120, 0.15);
+}

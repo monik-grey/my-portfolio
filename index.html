@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Osamede Ehonwa — Frontend Developer & UI/UX Specialist. Portfolio showcasing high-performance web applications, reusable UI components, and Figma designs translation.">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://osamede.dev/">
+  <meta property="og:title" content="Osamede Ehonwa | Frontend Developer Portfolio">
+  <meta property="og:description" content="Osamede Ehonwa is a Frontend Developer specializing in React, Next.js, Vue.js, and pixel-perfect design-to-code translations.">
+  <meta property="og:image" content="assets/images/og-image.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Osamede Ehonwa | Frontend Developer Portfolio">
+  <meta property="twitter:description" content="Osamede Ehonwa is a Frontend Developer specializing in React, Next.js, Vue.js, and pixel-perfect design-to-code translations.">
+  <meta property="twitter:image" content="assets/images/og-image.png">
+
+  <title>Osamede Ehonwa | Frontend Developer</title>
+  <link rel="canonical" href="https://osamede.dev/">
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <!-- Early Theme Toggle Init -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      const userPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (savedTheme === 'light' || (!savedTheme && userPrefersLight)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header">
+    <div class="nav-container">
+      <a href="#" class="logo font-display">Osamede</a>
+      
+      <!-- Desktop Nav Links -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Theme Toggle & Mobile Hamburger -->
+      <div class="nav-controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark mode">
+          <span class="theme-icon theme-icon--sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon theme-icon--moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+        </button>
+
+        <!-- Mobile Hamburger Menu Button -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="aurora"></div>
+      <div class="container hero-container">
+        <h1 class="hero-name text-gradient" data-animate="true" data-delay="0.1">Osamede Ehonwa</h1>
+        <p class="subheading" data-animate="true" data-delay="0.2">Frontend Developer &amp; UI/UX Specialist</p>
+        <p class="body-large hero-bio-hook" data-animate="true" data-delay="0.3">
+          I build high-performance, responsive, and user-friendly web applications, translating complex UI/UX designs into pixel-perfect, interactive digital experiences.
+        </p>
+        <div class="hero-ctas" data-animate="true" data-delay="0.4">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="assets/resume/resume.pdf" class="btn btn-ghost" download>Download Resume</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="container about-container">
+        <div class="about-grid">
+          <!-- Left: Profile Avatar -->
+          <div class="about-image-wrapper" data-animate="true">
+            <div class="avatar-frame">
+              <div class="avatar-img" role="img" aria-label="Osamede Ehonwa portrait headshot"></div>
+            </div>
+          </div>
+          <!-- Right: Summary & Bios -->
+          <div class="about-text-content" data-animate="true">
+            <div>
+              <span class="section-label" data-animate="true" data-delay="0.05">01 — Who I Am</span>
+              <h2 class="section-title" data-animate="true" data-delay="0.1">About Me</h2>
+            </div>
+            <p class="body-text">
+              I am a passionate and results-driven Frontend Developer with strong expertise in building responsive, user-friendly, and high-performance web applications. With a deep understanding of modern frontend technologies, I bridge the gap between design and functionality.
+            </p>
+            <p class="body-text">
+              I combine technical expertise with a keen eye for user experience to create fast, scalable, and visually appealing web systems. My commitment to clean code, continuous learning, and collaborative problem-solving enables me to deliver solutions that provide real business value.
+            </p>
+            <!-- Trait Cards -->
+            <div class="trait-grid">
+              <div class="trait-card">
+                <i data-lucide="layers" class="trait-icon"></i>
+                <h4 class="tag-text text-accent">UI/UX Minded</h4>
+                <p class="caption">Converting designs from Figma into pixel-perfect code.</p>
+              </div>
+              <div class="trait-card">
+                <i data-lucide="zap" class="trait-icon"></i>
+                <h4 class="tag-text text-accent">Performance-First</h4>
+                <p class="caption">Optimizing rendering performance and asset load speeds.</p>
+              </div>
+              <div class="trait-card">
+                <i data-lucide="cpu" class="trait-icon"></i>
+                <h4 class="tag-text text-accent">Clean Code</h4>
+                <p class="caption">Writing reusable components and clean scalable architectures.</p>
+              </div>
+              <div class="trait-card">
+                <i data-lucide="users" class="trait-icon"></i>
+                <h4 class="tag-text text-accent">Collaborative</h4>
+                <p class="caption">Experienced in Agile workflows and cross-team alignment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+      <div class="container">
+        <span class="section-label">02 — My Toolkit</span>
+        <h2 class="section-title" data-animate="true">What I Work With</h2>
+        <div class="skills-grid" data-animate="true">
+          <!-- Category 1 -->
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i data-lucide="code-2"></i> Frontend Tech</h3>
+            <div class="skill-tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">SASS/SCSS</span>
+              <span class="tag">JavaScript (ES6+)</span>
+              <span class="tag">TypeScript</span>
+            </div>
+          </div>
+          <!-- Category 2 -->
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i data-lucide="package"></i> Frameworks</h3>
+            <div class="skill-tags">
+              <span class="tag">React.js</span>
+              <span class="tag">Next.js</span>
+              <span class="tag">Vue.js</span>
+            </div>
+          </div>
+          <!-- Category 3 -->
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i data-lucide="database"></i> State Management</h3>
+            <div class="skill-tags">
+              <span class="tag">Redux Toolkit</span>
+              <span class="tag">Redux</span>
+              <span class="tag">Vuex</span>
+              <span class="tag">Context API</span>
+            </div>
+          </div>
+          <!-- Category 4 -->
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i data-lucide="palette"></i> Styling &amp; UI</h3>
+            <div class="skill-tags">
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">Bootstrap</span>
+              <span class="tag">CSS Modules</span>
+              <span class="tag">Styled Components</span>
+              <span class="tag">Responsive Web Design</span>
+            </div>
+          </div>
+          <!-- Category 5 -->
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i data-lucide="globe"></i> APIs &amp; Data</h3>
+            <div class="skill-tags">
+              <span class="tag">RESTful APIs</span>
+              <span class="tag">AJAX</span>
+              <span class="tag">Fetch API</span>
+              <span class="tag">Axios</span>
+              <span class="tag">Asynchronous JavaScript</span>
+            </div>
+          </div>
+          <!-- Category 6 -->
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i data-lucide="check-square"></i> Testing</h3>
+            <div class="skill-tags">
+              <span class="tag">Jest</span>
+              <span class="tag">React Testing Library</span>
+              <span class="tag">Cypress</span>
+              <span class="tag">Playwright</span>
+            </div>
+          </div>
+          <!-- Category 7 -->
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i data-lucide="wrench"></i> Dev Tools</h3>
+            <div class="skill-tags">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">NPM</span>
+              <span class="tag">Yarn</span>
+              <span class="tag">Vite</span>
+              <span class="tag">Webpack</span>
+            </div>
+          </div>
+          <!-- Category 8 -->
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i data-lucide="layout"></i> Design &amp; Collab</h3>
+            <div class="skill-tags">
+              <span class="tag">Figma</span>
+              <span class="tag">Adobe XD</span>
+              <span class="tag">UI/UX Principles</span>
+              <span class="tag">Cross-functional Collaboration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+      <div class="container">
+        <span class="section-label">03 — Featured Work</span>
+        <h2 class="section-title" data-animate="true">Work I'm Proud Of</h2>
+        <div class="projects-grid">
+          
+          <!-- Project 1 -->
+          <article class="project-card" data-animate="true">
+            <div class="project-image">
+              <img src="assets/images/projects/project-1.png" alt="Sleek React/Next.js dashboard application mockup with analytics graphs" loading="lazy">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title font-display">Responsive Single Page Application</h3>
+              <p class="body-text">
+                Developed interactive, highly performant web applications using React.js and Next.js, integrating RESTful APIs and optimizing load times for enhanced user engagement.
+              </p>
+              <div class="project-tags">
+                <span class="tag-text text-accent">React.js</span>
+                <span class="tag-text text-accent">Next.js</span>
+                <span class="tag-text text-accent">RESTful API</span>
+                <span class="tag-text text-accent">Tailwind CSS</span>
+              </div>
+              <a href="#" class="project-link font-mono">View Project <i data-lucide="arrow-right"></i></a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card" data-animate="true" data-delay="0.15">
+            <div class="project-image">
+              <img src="assets/images/projects/project-2.png" alt="Figma UI/UX mockup workspace depicting pixel-perfect layout boundaries" loading="lazy">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title font-display">UI/UX Design Translation</h3>
+              <p class="body-text">
+                Converted complex, high-fidelity UI/UX layouts from Figma and Adobe XD into pixel-perfect, accessible, and responsive web templates.
+              </p>
+              <div class="project-tags">
+                <span class="tag-text text-accent">HTML5</span>
+                <span class="tag-text text-accent">CSS Modules</span>
+                <span class="tag-text text-accent">Styled Components</span>
+                <span class="tag-text text-accent">Figma</span>
+              </div>
+              <a href="#" class="project-link font-mono">View Project <i data-lucide="arrow-right"></i></a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card" data-animate="true" data-delay="0.3">
+            <div class="project-image">
+              <img src="assets/images/projects/project-3.png" alt="High performance dashboard with web statistics modules and chart vectors" loading="lazy">
+            </div>
+            <div class="project-content">
+              <h3 class="project-title font-display">High-Performance Web Platform</h3>
+              <p class="body-text">
+                Architected reusable component systems and scalable state-management flows, focusing on frontend speed and cross-browser reliability.
+              </p>
+              <div class="project-tags">
+                <span class="tag-text text-accent">Vue.js</span>
+                <span class="tag-text text-accent">Redux Toolkit</span>
+                <span class="tag-text text-accent">Vuex</span>
+                <span class="tag-text text-accent">Webpack</span>
+              </div>
+              <a href="#" class="project-link font-mono">View Project <i data-lucide="arrow-right"></i></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience-section">
+      <div class="container">
+        <span class="section-label">04 — Experience</span>
+        <h2 class="section-title" data-animate="true">My Journey</h2>
+        <div class="timeline" data-animate="true">
+          
+          <!-- Timeline Item 1 -->
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-date font-mono">2024 - Present</span>
+            </div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Frontend Developer</h3>
+              <h4 class="timeline-subtitle text-accent">Professional Practice</h4>
+              <ul class="timeline-bullets body-text">
+                <li>Developed responsive and interactive web applications using React.js, Next.js, Vue.js, HTML, CSS, and JavaScript.</li>
+                <li>Converted UI/UX designs from Figma and Adobe XD into pixel-perfect, responsive web interfaces.</li>
+                <li>Integrated RESTful APIs and third-party services to deliver dynamic and fast-loading user experiences.</li>
+                <li>Optimized rendering performance, reducing load times and improving user engagement metrics.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-date font-mono">Previous Roles</span>
+            </div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Core Competencies in Engineering</h3>
+              <h4 class="timeline-subtitle text-accent">Client Solutions &amp; System Scaling</h4>
+              <ul class="timeline-bullets body-text">
+                <li>Implemented reusable components and scalable, structured frontend architectures that speed up developer workflows.</li>
+                <li>Collaborated closely with designers, backend developers, and business stakeholders under Agile methodologies.</li>
+                <li>Ensured cross-browser compatibility and strict compliance with accessibility standards (WCAG AA).</li>
+                <li>Maintained code quality through unit testing, code reviews, and industry-standard linting rules.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3 -->
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-date font-mono">Graduate</span>
+            </div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Education &amp; Academic Background</h3>
+              <h4 class="timeline-subtitle text-accent">University Graduate</h4>
+              <p class="body-text">
+                Specialized training in modern software engineering principles, UI/UX methodologies, web technologies, and user-centered system designs.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="container contact-container">
+        <span class="section-label">05 — Get In Touch</span>
+        <h2 class="section-title" data-animate="true">Let's Work Together</h2>
+        <div class="contact-grid">
+          
+          <!-- Contact Form -->
+          <form class="contact-form" id="contactForm" data-animate="true">
+            <p class="body-text contact-intro">
+              Whether you have a project in mind, want to discuss a design, or just want to connect — my inbox is always open.
+            </p>
+            
+            <div class="form-group">
+              <label for="name" class="tag-text">Name</label>
+              <input type="text" id="name" name="name" required placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="tag-text">Email</label>
+              <input type="email" id="email" name="email" required placeholder="Your email address">
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="tag-text">Message</label>
+              <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit-btn">Send Message</button>
+            
+            <!-- Inline Form Feedback Messages -->
+            <div class="form-feedback" id="formFeedback"></div>
+          </form>
+
+          <!-- Contact Sidebar -->
+          <div class="contact-info-sidebar" data-animate="true">
+            <div class="sidebar-block">
+              <h4 class="tag-text text-accent">Direct Contact</h4>
+              <a href="mailto:osamede.ehonwa@gmail.com" class="sidebar-link font-mono" aria-label="Send email to Osamede Ehonwa"><i data-lucide="mail"></i> osamede.ehonwa@gmail.com</a>
+            </div>
+
+            <div class="sidebar-block">
+              <h4 class="tag-text text-accent">On the Web</h4>
+              <div class="social-links-grid">
+                <a href="https://github.com/osamede-ehonwa" target="_blank" rel="noopener noreferrer" class="sidebar-link font-mono" aria-label="Visit Osamede Ehonwa's GitHub profile"><i data-lucide="github"></i> GitHub</a>
+                <a href="https://linkedin.com/in/osamede-ehonwa" target="_blank" rel="noopener noreferrer" class="sidebar-link font-mono" aria-label="Visit Osamede Ehonwa's LinkedIn profile"><i data-lucide="linkedin"></i> LinkedIn</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <p class="font-display footer-logo">Osamede Ehonwa</p>
+        <p class="caption text-muted">Frontend Developer · Building digital products that matter.</p>
+      </div>
+      <div class="footer-right">
+        <p class="caption text-muted">Built with purpose © 2026. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide Icons Library (via CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- JavaScript Script Files -->
+  <script src="js/animations.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

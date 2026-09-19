@@ -1,0 +1,128 @@
+/* Responsive Breakpoints Override */
+
+@media (max-width: 768px) {
+
+  /* Navigation menu slider */
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(13, 13, 18, 0.98);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xl);
+    z-index: 100;
+    transform: translateX(100%);
+    transition: transform var(--transition-base);
+  }
+
+  .nav-links.open {
+    transform: translateX(0);
+  }
+
+  .nav-link {
+    font-size: 1.5rem;
+  }
+
+  /* Hamburger transition to cross mark 'X' */
+  .menu-toggle.open .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .menu-toggle.open .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.open .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* Spacing and padding adaptations */
+  section {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+  }
+
+  .hero-section {
+    padding-bottom: 10px;
+  }
+
+  /* Avatar size on tablet/mobile */
+  .avatar-frame {
+    width: 220px;
+    height: 250px;
+  }
+
+  /* Timeline adjustments */
+  .timeline {
+    padding-left: 1.5rem;
+  }
+
+  .timeline-dot {
+    left: -1.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+  }
+
+  .trait-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-bullets {
+    padding-left: 1rem;
+  }
+
+  .sidebar-link {
+    width: 100%;
+  }
+
+  .contact-form {
+    padding: var(--space-lg) var(--space-sm);
+  }
+}
+
+/* Medium Tablets — projects 2-col earlier, nav font scale */
+@media (min-width: 600px) and (max-width: 767px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Very small mobile — tighten section padding */
+@media (max-width: 375px) {
+  .hero-name {
+    font-size: clamp(2.2rem, 9vw, 3.5rem);
+  }
+
+  .container {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trait-grid {
+    grid-template-columns: 1fr;
+  }
+}
