@@ -1,3 +1,4 @@
+
 // Contact Form Handling Module
 (function() {
   function initContact() {
@@ -6,7 +7,7 @@
 
     if (!form || !feedback) return;
 
-    form.addEventListener('submit', function(e) {
+    form.addEventListener('submit', async function(e) {
       e.preventDefault();
 
       // Gather input values
@@ -14,7 +15,7 @@
       const email = document.getElementById('email').value.trim();
       const message = document.getElementById('message').value.trim();
 
-      // Simple Validation
+      // Validate fields
       if (!name || !email || !message) {
         showFeedback('Please fill out all fields.', 'error');
         return;
@@ -27,48 +28,53 @@
 
       showFeedback('Sending message...', 'info');
 
-      // Formspree Endpoint Configuration
-      // User can replace 'YOUR_FORMSPREE_ENDPOINT' with their own URL (e.g., https://formspree.io/f/xoq...)
-      const endpoint = 'YOUR_FORMSPREE_ENDPOINT';
+      // Your Formspree endpoint
+      const endpoint = 'https://formspree.io/f/moewpool';
 
-      if (endpoint === 'YOUR_FORMSPREE_ENDPOINT') {
-        // Mock success for offline testing / visual feedback
-        setTimeout(() => {
-          showFeedback('Thank you! Your message has been sent successfully (Sandbox Mode).', 'success');
-          form.reset();
-        }, 1200);
-        return;
-      }
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            message: message
+          })
+        });
 
-      // Live Fetch Request
-      fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          name: name,
-          email: email,
-          message: message
-        })
-      })
-      .then(response => {
         if (response.ok) {
-          showFeedback('Thank you! Your message has been sent successfully.', 'success');
+          showFeedback(
+            'Thank you! Your message has been sent successfully.',
+            'success'
+          );
           form.reset();
         } else {
-          showFeedback('Oops! There was a problem submitting your form. Please try again.', 'error');
+          const result = await response.json().catch(() => ({}));
+
+          showFeedback(
+            result.errors?.map(error => error.message).join(', ') ||
+            'Oops! Something went wrong. Please try again.',
+            'error'
+          );
         }
-      })
-      .catch(error => {
-        showFeedback('Error: Connection failed. Please check your internet connection.', 'error');
-      });
+
+      } catch (error) {
+        console.error('Contact form error:', error);
+
+        showFeedback(
+          'Connection failed. Please check your internet and try again.',
+          'error'
+        );
+      }
     });
 
     function showFeedback(msg, type) {
       feedback.textContent = msg;
-      feedback.className = 'form-feedback'; // reset
+      feedback.className = 'form-feedback';
+
       if (type) {
         feedback.classList.add(type);
       }
